@@ -1,0 +1,545 @@
+<!--
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ti ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, rgba(15,15,35,0.95), rgba(255,70,85,0.75)),
+                  url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .valorant-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      z-index: -2;
+    }
+
+    .art-elements::before,
+    .art-elements::after {
+      content: "🎨 ✏️ 🖌️ 🕹️ ❤️";
+      position: fixed;
+      width: 100%;
+      font-size: 1.5rem;
+      opacity: 0.12;
+      letter-spacing: 15px;
+      text-align: center;
+      animation: float 10s linear infinite;
+    }
+
+    .art-elements::before { top: 8%; }
+    .art-elements::after { bottom: 8%; }
+
+    @keyframes float {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 0 30px rgba(255,70,85,0.35);
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.08);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #ff4655;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 2rem; }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #f5f5f5;
+    }
+
+    .highlight {
+      color: #ffb3ba;
+      font-weight: bold;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      margin: 10px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: #ff4655;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      background: #ff2e40;
+    }
+
+    .btn-secondary {
+      background: #444;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      transform: scale(1.05);
+      background: #666;
+    }
+
+    .hidden { display: none; }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      resize: none;
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+
+    .valorant-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: rgba(255,70,85,0.15);
+      border: 1px solid #ff4655;
+      border-radius: 20px;
+      color: #ff4655;
+      font-weight: bold;
+    }
+
+    @media(max-width: 768px) {
+      .card {
+        padding: 22px;
+        border-radius: 18px;
+      }
+
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+
+      p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 8px 0;
+      }
+
+      .art-elements::before,
+      .art-elements::after {
+        font-size: 1rem;
+        letter-spacing: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="valorant-overlay"></div>
+  <div class="art-elements"></div>
+
+  <div class="container">
+
+    <div class="card" id="storyCard">
+      <h1 id="storyTitle">Para Ti ❤️</h1>
+      <p id="storyText"></p>
+      <div class="valorant-tag">Nuestra historia ❤️🎮</div>
+      <br><br>
+      <button class="btn btn-primary" onclick="nextStory()">Continuar</button>
+    </div>
+
+
+    <div class="card hidden" id="proposalCard">
+      <h2>¿Quieres ser mi novia? ❤️</h2>
+      <p>Pase lo que pase, gracias por llegar a mi vida y hacerla más especial.</p>
+      <button class="btn btn-primary" onclick="sendYes()">Sí ❤️</button>
+      <button class="btn btn-secondary" onclick="showNoForm()">No 💔</button>
+
+      <div id="noForm" class="hidden">
+        <p style="margin-top:20px;">Entiendo... ¿Podrías decirme por qué?</p>
+        <textarea id="reason" placeholder="Escribe aquí tu explicación..."></textarea>
+        <button class="btn btn-secondary" onclick="sendNoReason()">Enviar explicación</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phoneNumber = '573165665383'; 
+
+    const storyParagraphs = [
+      'Desde que comenzamos a hablar, algo dentro de mí empezó a cambiar. Entre conversaciones, risas y momentos inesperados, fuiste convirtiéndote en alguien demasiado especial para mí.',
+
+      'Cada detalle tuyo, tu creatividad, tu esencia, tu manera de ver el mundo como arte, hicieron que admirarte fuera inevitable.',
+
+      'Poco a poco, cada momento compartido se convirtió en una pincelada más en esta historia tan bonita que hemos ido creando juntos.',
+
+      'Incluso en cada partida, en cada conversación casual, en cada instante, me di cuenta de que contigo todo se siente diferente... más emocionante, más real.',
+
+      'Eres inspiración, eres color, eres esa combinación perfecta entre sensibilidad, talento y belleza que simplemente no pasa desapercibida.',
+
+      'Y hoy, después de todo lo vivido, quiero ser completamente sincero contigo... porque ya no quiero guardarme más esto que siento.',
+
+      'Quiero seguir creando recuerdos contigo, seguir avanzando juntos como el mejor dúo, dentro y fuera de cualquier partida.',
+
+      'Y si a pesar de las discusiones que hemos tenido y los disgustos, tu eres la mujer con la que quiero compartir, crecer, jugar, reir, conocer.',
+
+      'Por eso hoy, con todo mi corazón... quiero preguntarte algo muy importante.'
+    ];
+
+    let currentStory = 0;
+
+    function nextStory() {
+      currentStory++;
+      if (currentStory < storyParagraphs.length) {
+        document.getElementById('storyText').innerText = storyParagraphs[currentStory];
+      } else {
+        document.getElementById('storyCard').classList.add('hidden');
+        document.getElementById('proposalCard').classList.remove('hidden');
+      }
+      window.scrollTo(0,0);
+    }
+
+    function sendYes() {
+      const message = encodeURIComponent('¡Sí! 💗 Quiero ser tu novia');
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    }
+
+    function showNoForm() {
+      document.getElementById('noForm').classList.remove('hidden');
+    }
+
+    function sendNoReason() {
+      const reason = document.getElementById('reason').value.trim();
+      if (!reason) {
+        alert('Por favor escribe una explicación.');
+        return;
+      }
+      const message = encodeURIComponent('Respuesta: No, ' + reason);
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    }
+
+    // Inicializar primer párrafo
+    document.getElementById('storyText').innerText = storyParagraphs[0];
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ti ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, rgba(10,10,25,0.88), rgba(255,70,85,0.65)),
+                  url('https://images.unsplash.com/photo-1603481546579-65d935ba9cdd?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .valorant-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url('https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f657721a7eb06acae52a29ad3a951f20c1e5fc60-1920x1080.jpg?accountingTag=VAL&auto=format&fit=fill&q=80&w=1184');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      z-index: -2;
+    }
+
+    .art-elements::before,
+    .art-elements::after {
+      content: "🎮 🎨 VALORANT ✏️ 🖌️ ❤️";
+      position: fixed;
+      width: 100%;
+      font-size: 1.5rem;
+      opacity: 0.12;
+      letter-spacing: 15px;
+      text-align: center;
+      animation: float 10s linear infinite;
+    }
+
+    .art-elements::before { top: 8%; }
+    .art-elements::after { bottom: 8%; }
+
+    @keyframes float {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 0 30px rgba(255,70,85,0.35);
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.08);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #ff4655;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 2rem; }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #f5f5f5;
+    }
+
+    .highlight {
+      color: #ffb3ba;
+      font-weight: bold;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      margin: 10px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: #ff4655;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      background: #ff2e40;
+    }
+
+    .btn-secondary {
+      background: #444;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      transform: scale(1.05);
+      background: #666;
+    }
+
+    .hidden { display: none; }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      resize: none;
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+
+    .valorant-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: rgba(255,70,85,0.15);
+      border: 1px solid #ff4655;
+      border-radius: 20px;
+      color: #ff4655;
+      font-weight: bold;
+    }
+
+    @media(max-width: 768px) {
+      .card {
+        padding: 22px;
+        border-radius: 18px;
+      }
+
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+
+      p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 8px 0;
+      }
+
+      .art-elements::before,
+      .art-elements::after {
+        font-size: 1rem;
+        letter-spacing: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="valorant-overlay"></div>
+  <div class="art-elements"></div>
+
+  <div class="container">
+    <!-- Pantallas de historia -->
+    <div class="card" id="storyCard">
+      <h1 id="storyTitle">Para Ti ❤️</h1>
+      <p id="storyText"></p>
+      <div class="valorant-tag">Nuestra historia ❤️🎮</div>
+      <br><br>
+      <button class="btn btn-primary" onclick="nextStory()">Continuar</button>
+    </div>
+
+    <!-- Declaración final -->
+    <div class="card hidden" id="proposalCard">
+      <img src="WhatsApp Image 2026-05-09 at 12.05.37 PM.jpeg" alt="Nuestra foto especial" style=" max-height:280px; object-fit:cover; border-radius:18px; margin-bottom:20px; border:2px solid rgba(255,70,85,0.4); box-shadow:0 0 20px rgba(255,70,85,0.25);">
+      <h2>¿Quieres ser mi novia? ❤️</h2>
+      <p>Pase lo que pase, gracias por llegar a mi vida y hacerla más especial.</p>
+      <button class="btn btn-primary" onclick="sendYes()">Sí ❤️</button>
+      <button class="btn btn-secondary" onclick="showNoForm()">No 💔</button>
+
+      <div id="noForm" class="hidden">
+        <p style="margin-top:20px;">Entiendo... ¿Podrías decirme por qué?</p>
+        <textarea id="reason" placeholder="Escribe aquí tu explicación..."></textarea>
+        <button class="btn btn-secondary" onclick="sendNoReason()">Enviar explicación</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const phoneNumber = '573165665383';
+
+    const storyParagraphs = [
+      'Desde que comenzamos a hablar, algo dentro de mí empezó a cambiar. Entre conversaciones, risas y momentos inesperados, fuiste convirtiéndote en alguien demasiado especial para mí.',
+
+      'Cada detalle tuyo, tu creatividad, tu esencia, tu manera de ver el mundo como arte, hicieron que admirarte fuera inevitable.',
+
+      'Poco a poco, cada momento compartido se convirtió en una pincelada más en esta historia tan bonita que hemos ido creando juntos.',
+
+      'Incluso en cada partida, en cada conversación casual, en cada instante, me di cuenta de que contigo todo se siente diferente... más emocionante, más real.',
+
+      'Eres inspiración, eres color, eres esa combinación perfecta entre sensibilidad, talento y belleza que simplemente no pasa desapercibida.',
+
+      'Y hoy, después de todo lo vivido, quiero ser completamente sincero contigo... porque ya no quiero guardarme más esto que siento.',
+
+      'Quiero seguir creando recuerdos contigo, seguir avanzando juntos como el mejor dúo, dentro y fuera de cualquier partida.',
+
+      'Y si a pesar de las discusiones que hemos tenido y los disgustos, tu eres la mujer con la que quiero compartir, crecer, jugar, reir, conocer.',
+
+      'Por eso hoy, con todo mi corazón... quiero preguntarte algo muy importante.'
+    ];
+
+    let currentStory = 0;
+
+    function nextStory() {
+      currentStory++;
+      if (currentStory < storyParagraphs.length) {
+        document.getElementById('storyText').innerText = storyParagraphs[currentStory];
+      } else {
+        document.getElementById('storyCard').classList.add('hidden');
+        document.getElementById('proposalCard').classList.remove('hidden');
+      }
+      window.scrollTo(0,0);
+    }
+
+    function sendYes() {
+      const message = encodeURIComponent('¡Sí! ❤️ Quiero ser tu novia.');
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    }
+
+    function showNoForm() {
+      document.getElementById('noForm').classList.remove('hidden');
+    }
+
+    function sendNoReason() {
+      const reason = document.getElementById('reason').value.trim();
+      if (!reason) {
+        alert('Por favor escribe una explicación.');
+        return;
+      }
+      const message = encodeURIComponent('Respuesta: No 💔 Motivo: ' + reason);
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    }
+
+    // Inicializar primer párrafo
+    document.getElementById('storyText').innerText = storyParagraphs[0];
+  </script>
+</body>
+</html>
